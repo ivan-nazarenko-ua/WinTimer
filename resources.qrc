@@ -1,5 +1,6 @@
 <RCC>
     <qresource prefix="/">
         <file>icons/timer.ico</file>
+        <file>icons/check.svg</file>
     </qresource>
 </RCC>

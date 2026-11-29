@@ -246,9 +246,9 @@
           <hour>0</hour>
           <minute>0</minute>
           <second>0</second>
-          <year>2000</year>
-          <month>1</month>
-          <day>1</day>
+          <year>1999</year>
+          <month>12</month>
+          <day>31</day>
          </datetime>
         </property>
         <property name="minimumTime">
@@ -350,10 +350,6 @@
        <font>
         <pointsize>27</pointsize>
        </font>
-      </property>
-      <property name="styleSheet">
-       <string notr="true">QCheckBox::indicator { width: 27px; height: 27px; top: 5px}
-</string>
       </property>
       <property name="text">
        <string>показувати підтвердження</string>

@@ -7,6 +7,31 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+    // Стиль чекбокса задаємо тут, а не в .ui: Qt Creator показує віджети зі stylesheet
+    // у своїй темній палітрі, і текст чекбокса в Designer стає невидимим.
+    ui->cbWarnings->setStyleSheet(R"(
+        QCheckBox { spacing: 12px; }
+        QCheckBox::indicator {
+            width: 24px;
+            height: 24px;
+            top: 4px;
+            border: 2px solid palette(mid);
+            border-radius: 5px;
+            background: palette(base);
+        }
+        QCheckBox::indicator:hover {
+            border-color: palette(highlight);
+        }
+        QCheckBox::indicator:checked {
+            border-color: palette(highlight);
+            background: palette(highlight);
+            image: url(:/icons/check.svg);
+        }
+        QCheckBox::indicator:disabled {
+            border-color: palette(dark);
+            background: palette(window);
+        }
+    )");
     this->settings = new QSettings("Nova30", "WinTimer");
     bool isWarnOn = this->settings->value("warningsEnabled", true).toBool();
     ui->cbWarnings->setChecked(isWarnOn);
