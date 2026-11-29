@@ -4,7 +4,8 @@
 #include <QStringList>
 #include <QTime>
 #include <QMessageBox>
-#include <QSettings>
+#include <QCoreApplication>
+#include "settingsmanager.h"
 #include <windows.h>
 
 #define TIMER_MIN_PERIOD 300
@@ -20,7 +21,8 @@ void WinSleepTimer::clearTimer()
     process.waitForFinished();
     this->forgetScheduledShutdown();
     if (this->isWarnOn){
-        QMessageBox::information(NULL, "Успішно вимкнено", QString("Таймер вимкнено"));
+        QMessageBox::information(NULL, QCoreApplication::translate("WinSleepTimer", "Успішно вимкнено"),
+                                 QCoreApplication::translate("WinSleepTimer", "Таймер вимкнено"));
     }
 }
 
@@ -46,7 +48,8 @@ void WinSleepTimer::runTimer()
 
     if (period < TIMER_MIN_PERIOD)
     {
-        QMessageBox::critical(NULL, "Помилка!", "Лишилося менше 5 хв. Таймер не встановлено!");
+        QMessageBox::critical(NULL, QCoreApplication::translate("WinSleepTimer", "Помилка!"),
+                              QCoreApplication::translate("WinSleepTimer", "Лишилося менше 5 хв. Таймер не встановлено!"));
         return;
     }
     QProcess process;
@@ -57,12 +60,15 @@ void WinSleepTimer::runTimer()
     process.waitForFinished();
     if (process.exitStatus() != QProcess::NormalExit || process.exitCode() != 0)
     {
-        QMessageBox::critical(NULL, "Помилка!", "Не вдалося встановити таймер вимкнення!");
+        QMessageBox::critical(NULL, QCoreApplication::translate("WinSleepTimer", "Помилка!"),
+                              QCoreApplication::translate("WinSleepTimer", "Не вдалося встановити таймер вимкнення!"));
         return;
     }
     this->saveScheduledShutdown(shutdownAt);
     if (this->isWarnOn){
-        QMessageBox::information(NULL, "Успішно встановлено", QString("Комп'ютер буде вимкнено о ") +  willBeSet.toString("hh:mm:ss"));
+        QMessageBox::information(NULL, QCoreApplication::translate("WinSleepTimer", "Успішно встановлено"),
+                                 QCoreApplication::translate("WinSleepTimer", "Комп'ютер буде вимкнено о %1")
+                                     .arg(willBeSet.toString("hh:mm:ss")));
     }
 }
 
@@ -108,16 +114,14 @@ void WinSleepTimer::setWarn(bool isOn)
 
 QDateTime WinSleepTimer::getScheduledShutdown()
 {
-    QSettings settings("Nova30", "WinTimer");
-    if (!settings.contains("shutdownAt") || !settings.contains("bootTime"))
+    QDateTime shutdownAt = SettingsManager::scheduledShutdown();
+    if (!shutdownAt.isValid())
     {
         return QDateTime();
     }
-    QDateTime shutdownAt = QDateTime::fromSecsSinceEpoch(settings.value("shutdownAt").toLongLong());
-    qint64 bootTime = settings.value("bootTime").toLongLong();
     // Таймер shutdown живе лише до перезавантаження, а час у минулому вже неактуальний
     if (shutdownAt <= QDateTime::currentDateTime()
-        || qAbs(currentBootTime() - bootTime) > BOOT_TIME_TOLERANCE)
+        || qAbs(currentBootTime() - SettingsManager::scheduledBootTime()) > BOOT_TIME_TOLERANCE)
     {
         this->forgetScheduledShutdown();
         return QDateTime();
@@ -127,18 +131,12 @@ QDateTime WinSleepTimer::getScheduledShutdown()
 
 void WinSleepTimer::saveScheduledShutdown(const QDateTime &shutdownAt)
 {
-    QSettings settings("Nova30", "WinTimer");
-    settings.setValue("shutdownAt", shutdownAt.toSecsSinceEpoch());
-    settings.setValue("bootTime", currentBootTime());
-    settings.sync();
+    SettingsManager::saveScheduledShutdown(shutdownAt, currentBootTime());
 }
 
 void WinSleepTimer::forgetScheduledShutdown()
 {
-    QSettings settings("Nova30", "WinTimer");
-    settings.remove("shutdownAt");
-    settings.remove("bootTime");
-    settings.sync();
+    SettingsManager::forgetScheduledShutdown();
 }
 
 qint64 WinSleepTimer::currentBootTime()

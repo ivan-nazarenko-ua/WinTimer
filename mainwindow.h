@@ -2,7 +2,6 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-#include <QSettings>
 #include "winsleeptimer.h"
 
 QT_BEGIN_NAMESPACE
@@ -18,6 +17,9 @@ class MainWindow : public QMainWindow
 public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
+
+protected:
+    void changeEvent(QEvent *event) override;
 
 private slots:
     void on_pbStop_clicked();
@@ -71,8 +73,12 @@ private slots:
     void on_cbWarnings_clicked(bool checked);
 
 private:
+    void setupLanguageButtons();
+    void markCurrentLanguage();
+    // Показує в рядку стану, на коли заплановано вимкнення (або очищає його).
+    void updateStatus();
+
     Ui::MainWindow *ui;
     WinSleepTimer *timer;
-    QSettings *settings;
 };
 #endif // MAINWINDOW_H

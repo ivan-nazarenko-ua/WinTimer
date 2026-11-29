@@ -2,5 +2,11 @@
     <qresource prefix="/">
         <file>icons/timer.ico</file>
         <file>icons/check.svg</file>
+        <file>flags/ua.png</file>
+        <file>flags/ua@2x.png</file>
+        <file>flags/us.png</file>
+        <file>flags/us@2x.png</file>
+        <file>flags/fr.png</file>
+        <file>flags/fr@2x.png</file>
     </qresource>
 </RCC>

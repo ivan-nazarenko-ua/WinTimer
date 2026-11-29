@@ -10,20 +10,25 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
-find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets LinguistTools)
 
 set(PROJECT_SOURCES
         main.cpp
         mainwindow.cpp
         mainwindow.h
         mainwindow.ui
+        winsleeptimer.h
+        winsleeptimer.cpp
+        settingsmanager.h
+        settingsmanager.cpp
+        i18n.h
+        i18n.cpp
 )
 
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     qt_add_executable(WinTimer
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
-        winsleeptimer.h winsleeptimer.cpp
         resources.qrc
         WinTimer.rc
     )
@@ -68,6 +73,29 @@ install(TARGETS WinTimer
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
 
+# UI translations (source strings are Ukrainian). Update the .ts files with lupdate, then fill in
+# the translations; the .qm files are built and embedded under :/i18n automatically.
+qt_add_translations(WinTimer
+    TS_FILES translations/wintimer_en.ts translations/wintimer_fr.ts
+    RESOURCE_PREFIX /i18n
+)
+
 if(QT_VERSION_MAJOR EQUAL 6)
     qt_finalize_executable(WinTimer)
 endif()
+
+# Files that are part of the project but not built: listed only so that IDEs (Qt Creator) show them.
+add_custom_target(WinTimerOtherFiles SOURCES
+    .gitignore
+    CLAUDE.md
+    README.md
+    README.en.md
+    README.fr.md
+    LICENSE
+    licenses/lgpl-3.0.txt
+    timer.svg
+    icons/check.svg
+    flags/ua.svg
+    flags/us.svg
+    flags/fr.svg
+)

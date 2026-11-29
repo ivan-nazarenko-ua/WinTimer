@@ -1,6 +1,10 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
+#include "i18n.h"
+#include "settingsmanager.h"
 #include <QDebug>
+#include <QEvent>
+#include <QPushButton>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -28,12 +32,15 @@ MainWindow::MainWindow(QWidget *parent)
             image: url(:/icons/check.svg);
         }
         QCheckBox::indicator:disabled {
-            border-color: palette(dark);
+            border-color: rgba(128, 128, 128, 0.6);
             background: palette(window);
         }
+        QCheckBox::indicator:checked:disabled {
+            background: rgba(128, 128, 128, 0.6);
+        }
     )");
-    this->settings = new QSettings("Nova30", "WinTimer");
-    bool isWarnOn = this->settings->value("warningsEnabled", true).toBool();
+    setupLanguageButtons();
+    bool isWarnOn = SettingsManager::warningsEnabled();
     ui->cbWarnings->setChecked(isWarnOn);
     this->timer = new WinSleepTimer();
     this->timer->setTimeDisplay(ui->timeEdit);
@@ -44,13 +51,64 @@ MainWindow::MainWindow(QWidget *parent)
     {
         ui->timerMode->setCurrentIndex(MODE_TIME);
         ui->timeEdit->setTime(scheduled.time());
-        ui->statusbar->showMessage(QString("Вимкнення заплановано на ") + scheduled.toString("dd.MM.yyyy hh:mm:ss"));
     }
+    updateStatus();
 }
 
 MainWindow::~MainWindow()
 {
     delete ui;
+}
+
+void MainWindow::setupLanguageButtons()
+{
+    // Стиль як у вікні вибору мови XGallery: прапор і назва мови вирівняні ліворуч.
+    // Задається в коді з тієї ж причини, що й стиль чекбокса в конструкторі.
+    const QList<QPair<QPushButton *, QString>> buttons = {
+        {ui->pbLangUk, QStringLiteral("uk")},
+        {ui->pbLangEn, QStringLiteral("en")},
+        {ui->pbLangFr, QStringLiteral("fr")},
+    };
+    for (const auto &[button, code] : buttons) {
+        button->setStyleSheet("QPushButton { text-align: left; padding-left: 16px; }");
+        connect(button, &QPushButton::clicked, this, [this, code] {
+            SettingsManager::setLanguage(code);
+            I18n::apply(code); // усі вікна отримають QEvent::LanguageChange
+        });
+    }
+    markCurrentLanguage();
+}
+
+void MainWindow::markCurrentLanguage()
+{
+    const QString current = I18n::current();
+    ui->pbLangUk->setChecked(current == QStringLiteral("uk"));
+    ui->pbLangEn->setChecked(current == QStringLiteral("en"));
+    ui->pbLangFr->setChecked(current == QStringLiteral("fr"));
+}
+
+void MainWindow::updateStatus()
+{
+    QDateTime scheduled = this->timer->getScheduledShutdown();
+    if (scheduled.isValid())
+    {
+        ui->statusbar->showMessage(tr("Вимкнення заплановано на %1").arg(scheduled.toString("dd.MM.yyyy hh:mm:ss")));
+    }
+    else
+    {
+        ui->statusbar->clearMessage();
+    }
+}
+
+void MainWindow::changeEvent(QEvent *event)
+{
+    if (event->type() == QEvent::LanguageChange)
+    {
+        ui->retranslateUi(this);
+        markCurrentLanguage();
+        updateStatus();
+    }
+    QMainWindow::changeEvent(event);
 }
 
 void MainWindow::on_pbStop_clicked()
@@ -63,20 +121,25 @@ void MainWindow::on_pbStop_clicked()
 void MainWindow::on_pbRun_clicked()
 {
     this->timer->runTimer();
-    QDateTime scheduled = this->timer->getScheduledShutdown();
-    if (scheduled.isValid())
-    {
-        ui->statusbar->showMessage(QString("Вимкнення заплановано на ") + scheduled.toString("dd.MM.yyyy hh:mm:ss"));
-    }
-    else
-    {
-        ui->statusbar->clearMessage();
-    }
+    updateStatus();
 }
 
 
 void MainWindow::on_timerMode_currentChanged(int index)
 {
+    // На вкладці мов керування таймером недоступне: лишаються лише вкладки й кнопки мов.
+    bool isTimerTab = ui->timerMode->widget(index) != ui->tabLanguage;
+    const QList<QWidget *> timerControls = {
+        ui->timeEdit,
+        ui->pbDec5m, ui->pbDec10m, ui->pbDec1h,
+        ui->pbAdd5m, ui->pbAdd10m, ui->pbAdd1h,
+        ui->cbWarnings, ui->pbStop, ui->pbRun,
+    };
+    for (QWidget *widget : timerControls)
+    {
+        widget->setEnabled(isTimerTab);
+    }
+
     switch(index)
     {
     case MODE_PERIOD:
@@ -220,7 +283,6 @@ void MainWindow::on_pbPeriodZero_clicked()
 void MainWindow::on_cbWarnings_clicked(bool checked)
 {
     this->timer->setWarn(checked);
-    this->settings->setValue("warningsEnabled", checked);
-    this->settings->sync();
+    SettingsManager::setWarningsEnabled(checked);
 }
 

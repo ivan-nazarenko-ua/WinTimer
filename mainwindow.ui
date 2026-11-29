@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Таймер</string>
+   <string notr="true">WinTimer</string>
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout">
@@ -36,63 +36,63 @@
         <item row="1" column="0">
          <widget class="QPushButton" name="pbSet1000">
           <property name="text">
-           <string>10:00</string>
+           <string notr="true">10:00</string>
           </property>
          </widget>
         </item>
         <item row="0" column="0">
          <widget class="QPushButton" name="pbSet0800">
           <property name="text">
-           <string>08:00</string>
+           <string notr="true">08:00</string>
           </property>
          </widget>
         </item>
         <item row="0" column="1">
          <widget class="QPushButton" name="pbSet1400">
           <property name="text">
-           <string>14:00</string>
+           <string notr="true">14:00</string>
           </property>
          </widget>
         </item>
         <item row="1" column="1">
          <widget class="QPushButton" name="pbSet1600">
           <property name="text">
-           <string>16:00</string>
+           <string notr="true">16:00</string>
           </property>
          </widget>
         </item>
         <item row="2" column="1">
          <widget class="QPushButton" name="pbSet1800">
           <property name="text">
-           <string>18:00</string>
+           <string notr="true">18:00</string>
           </property>
          </widget>
         </item>
         <item row="2" column="0">
          <widget class="QPushButton" name="pbSet1200">
           <property name="text">
-           <string>12:00</string>
+           <string notr="true">12:00</string>
           </property>
          </widget>
         </item>
         <item row="0" column="2">
          <widget class="QPushButton" name="pbSet2000">
           <property name="text">
-           <string>20:00</string>
+           <string notr="true">20:00</string>
           </property>
          </widget>
         </item>
         <item row="1" column="2">
          <widget class="QPushButton" name="pbSet2200">
           <property name="text">
-           <string>22:00</string>
+           <string notr="true">22:00</string>
           </property>
          </widget>
         </item>
         <item row="2" column="2">
          <widget class="QPushButton" name="pbSet0000">
           <property name="text">
-           <string>-- : --</string>
+           <string notr="true">-- : --</string>
           </property>
          </widget>
         </item>
@@ -141,9 +141,133 @@
         <item row="2" column="1">
          <widget class="QPushButton" name="pbPeriodZero">
           <property name="text">
-           <string>-- : --</string>
+           <string notr="true">-- : --</string>
           </property>
          </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="tabLanguage">
+       <attribute name="title">
+        <string notr="true">Language</string>
+       </attribute>
+       <layout class="QHBoxLayout" name="horizontalLayoutLanguage">
+        <item>
+         <spacer name="horizontalSpacerLanguageLeft">
+          <property name="orientation">
+           <enum>Qt::Orientation::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <layout class="QVBoxLayout" name="verticalLayoutLanguage">
+         <item>
+          <widget class="QPushButton" name="pbLangUk">
+           <property name="minimumSize">
+            <size>
+             <width>340</width>
+             <height>0</height>
+            </size>
+           </property>
+           <property name="text">
+            <string notr="true">Українська</string>
+           </property>
+           <property name="icon">
+            <iconset resource="resources.qrc">
+             <normaloff>:/flags/ua.png</normaloff>:/flags/ua.png</iconset>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>48</width>
+             <height>32</height>
+            </size>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+           <property name="autoExclusive">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="pbLangEn">
+           <property name="minimumSize">
+            <size>
+             <width>340</width>
+             <height>0</height>
+            </size>
+           </property>
+           <property name="text">
+            <string notr="true">English</string>
+           </property>
+           <property name="icon">
+            <iconset resource="resources.qrc">
+             <normaloff>:/flags/us.png</normaloff>:/flags/us.png</iconset>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>48</width>
+             <height>32</height>
+            </size>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+           <property name="autoExclusive">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="pbLangFr">
+           <property name="minimumSize">
+            <size>
+             <width>340</width>
+             <height>0</height>
+            </size>
+           </property>
+           <property name="text">
+            <string notr="true">Français</string>
+           </property>
+           <property name="icon">
+            <iconset resource="resources.qrc">
+             <normaloff>:/flags/fr.png</normaloff>:/flags/fr.png</iconset>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>48</width>
+             <height>32</height>
+            </size>
+           </property>
+           <property name="checkable">
+            <bool>true</bool>
+           </property>
+           <property name="autoExclusive">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         </layout>
+        </item>
+        <item>
+         <spacer name="horizontalSpacerLanguageRight">
+          <property name="orientation">
+           <enum>Qt::Orientation::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
         </item>
        </layout>
       </widget>
@@ -259,7 +383,7 @@
          </time>
         </property>
         <property name="displayFormat">
-         <string>hh:mm</string>
+         <string notr="true">hh:mm</string>
         </property>
         <property name="time">
          <time>
@@ -436,6 +560,8 @@
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
- <resources/>
+ <resources>
+  <include location="resources.qrc"/>
+ </resources>
  <connections/>
 </ui>
