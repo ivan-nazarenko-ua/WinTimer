@@ -51,4 +51,12 @@ Windows **не надає жодного способу дізнатися**, ч
 
 ## Повідомлення третіх сторін і розповсюдження
 
-- [Qt](https://www.qt.io/) — фреймворк застосунку ([LGPL v3](licenses/lgpl-3.0.txt))
+- [Qt](https://www.qt.io/) — фреймворк застосунку ([LGPL v3](licenses/lgpl-3.0.txt), що включає
+  [GPL v3](licenses/gpl-3.0.txt)); підключається динамічно, інсталятор містить офіційні бібліотеки Qt 6.8.1 без змін
+- Середовище виконання MinGW-w64 в інсталяторі — рантайм GCC ([GPL v3](licenses/gpl-3.0.txt) з
+  [GCC Runtime Library Exception](licenses/GCC-exception-3.1.txt)), winpthreads ([MIT](licenses/winpthreads-COPYING.txt))
+
+Бібліотеки, вбудовані в Qt (zlib, libpng, libjpeg-turbo, FreeType, HarfBuzz, PCRE2 та інші), їхні авторські
+права, ліцензії та посилання на вихідний код Qt наведено в
+[licenses/THIRD-PARTY-NOTICES.txt](licenses/THIRD-PARTY-NOTICES.txt); інсталятор копіює папку `licenses` поруч із
+програмою. Як зібрати інсталятор, описано в [BUILD.md](BUILD.md).

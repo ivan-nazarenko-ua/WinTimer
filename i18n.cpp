@@ -15,8 +15,9 @@ QTranslator &appTranslator()
     return translator;
 }
 
-// Тексти самого Qt (стандартні кнопки "OK" тощо). Беруться з папки translations поруч із Qt
-// (або з exe після windeployqt); якщо її немає — лишаються англійськими.
+// Тексти самого Qt (стандартні кнопки "OK" тощо). Беруться з папки translations поруч з exe
+// (туди їх кладе windeployqt), інакше — з папки Qt; якщо немає ніде — лишаються англійськими.
+// Файл саме qt_<мова>.qm: windeployqt кладе лише його (qtbase_*.qm туди не потрапляють).
 QTranslator &qtTranslator()
 {
     static QTranslator translator;
@@ -52,8 +53,10 @@ void apply(const QString &code)
     QCoreApplication::removeTranslator(&qtTranslator());
 
     QLocale::setDefault(QLocale(lang));
-    if (qtTranslator().load(QStringLiteral("qtbase_") + lang,
-                            QLibraryInfo::path(QLibraryInfo::TranslationsPath)))
+    if (qtTranslator().load(QStringLiteral("qt_") + lang,
+                            QCoreApplication::applicationDirPath() + QStringLiteral("/translations"))
+        || qtTranslator().load(QStringLiteral("qt_") + lang,
+                               QLibraryInfo::path(QLibraryInfo::TranslationsPath)))
         QCoreApplication::installTranslator(&qtTranslator());
     // Українська — мова вихідних рядків, перекладач для неї не потрібен.
     if (lang != QStringLiteral("uk")

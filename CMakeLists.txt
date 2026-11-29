@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(WinTimer VERSION 0.1 LANGUAGES CXX)
+project(WinTimer VERSION 1.1.0 LANGUAGES CXX)
 
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTOMOC ON)
@@ -91,8 +91,21 @@ add_custom_target(WinTimerOtherFiles SOURCES
     README.md
     README.en.md
     README.fr.md
+    BUILD.md
+    BUILD.en.md
+    BUILD.fr.md
     LICENSE
+    wintimer.iss
+    tools/gen_third_party_notices.py
     licenses/lgpl-3.0.txt
+    licenses/gpl-3.0.txt
+    licenses/GCC-exception-3.1.txt
+    licenses/winpthreads-COPYING.txt
+    licenses/MIT.txt
+    licenses/INSTALLER-LICENSE.txt
+    licenses/INSTALLER-LICENSE.uk.txt
+    licenses/INSTALLER-LICENSE.fr.txt
+    licenses/THIRD-PARTY-NOTICES.txt
     timer.svg
     icons/check.svg
     flags/ua.svg

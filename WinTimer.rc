@@ -1,1 +1,36 @@
+#include <winver.h>
+
 IDI_ICON1 ICON "icons/timer.ico"
+
+// Program version: keep in step with MyAppVersion in wintimer.iss and VERSION in CMakeLists.txt.
+#define WT_VERSION     1,1,0,0
+#define WT_VERSION_STR "1.1.0"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     WT_VERSION
+PRODUCTVERSION  WT_VERSION
+FILEFLAGSMASK   VS_FFI_FILEFLAGSMASK
+FILEFLAGS       0
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_APP
+FILESUBTYPE     VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "CompanyName",      "Ivan Nazarenko"
+            VALUE "FileDescription",  "WinTimer - shutdown timer"
+            VALUE "FileVersion",      WT_VERSION_STR
+            VALUE "InternalName",     "WinTimer"
+            VALUE "LegalCopyright",   "Copyright (c) 2026 Ivan Nazarenko, MIT License"
+            VALUE "OriginalFilename", "WinTimer.exe"
+            VALUE "ProductName",      "WinTimer"
+            VALUE "ProductVersion",   WT_VERSION_STR
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

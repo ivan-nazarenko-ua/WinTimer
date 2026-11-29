@@ -51,4 +51,13 @@ This project is licensed under the [MIT License](LICENSE).
 
 ## Third-party notices and distribution
 
-- [Qt](https://www.qt.io/) — application framework ([LGPL v3](licenses/lgpl-3.0.txt))
+- [Qt](https://www.qt.io/) — application framework ([LGPL v3](licenses/lgpl-3.0.txt), which
+  incorporates the [GPL v3](licenses/gpl-3.0.txt)); linked dynamically, the installer ships the official Qt 6.8.1
+  libraries unmodified
+- MinGW-w64 runtime in the installer — GCC runtime ([GPL v3](licenses/gpl-3.0.txt) with the
+  [GCC Runtime Library Exception](licenses/GCC-exception-3.1.txt)), winpthreads ([MIT](licenses/winpthreads-COPYING.txt))
+
+The libraries bundled inside Qt (zlib, libpng, libjpeg-turbo, FreeType, HarfBuzz, PCRE2 and others), their
+copyrights, licenses and the link to Qt's source code are listed in
+[licenses/THIRD-PARTY-NOTICES.txt](licenses/THIRD-PARTY-NOTICES.txt); the installer copies the `licenses` folder
+next to the program. How to build the installer is described in [BUILD.en.md](BUILD.en.md).

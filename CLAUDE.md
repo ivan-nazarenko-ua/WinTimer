@@ -15,9 +15,11 @@ or after a given period. UI in Ukrainian (source language), English and French.
 - `settingsmanager.{h,cpp}` — all `QSettings` access (`"Nova30", "WinTimer"`, registry): warnings,
   language, scheduled shutdown. Don't use `QSettings` elsewhere.
 - `i18n.{h,cpp}`, `translations/*.ts`, `flags/` — UI language (see below).
-- `resources.qrc` — Qt resources (`:/icons/...`, `:/flags/...`). `WinTimer.rc` — Windows exe icon.
-- `README.md` (Ukrainian), `README.en.md`, `README.fr.md` — user docs with a language switcher at the
-  top; change all three together. `BUILD.md` — release/installer steps.
+- `resources.qrc` — Qt resources (`:/icons/...`, `:/flags/...`). `WinTimer.rc` — exe icon and VERSIONINFO.
+- `README.md` (Ukrainian), `README.en.md`, `README.fr.md` — user docs; `BUILD.md` (Ukrainian), `BUILD.en.md`,
+  `BUILD.fr.md` — release/installer steps. Each set has a language switcher at the top; change all three together.
+- Version (now 1.1.0) lives in three places, change them together: `project(... VERSION)` in `CMakeLists.txt`,
+  `WT_VERSION`/`WT_VERSION_STR` in `WinTimer.rc`, `MyAppVersion` in `wintimer.iss`.
 - `CMakeLists.txt` ends with `WinTimerOtherFiles`: non-built files listed so Qt Creator shows them.
   Add new docs/assets there (only files that are committed, or a fresh clone fails to configure).
 
@@ -44,6 +46,24 @@ There are no tests. Do not press "Встановити" when checking the UI: it
   (see `cbWarnings` and the language buttons in `mainwindow.cpp`).
 - Custom indicator images are SVG (`icons/check.svg`); they rely on the `imageformats/qsvg.dll`
   plugin, which `windeployqt` deploys.
+
+## Installer and licenses
+
+- `wintimer.iss` (Inno Setup 7.1.1, UTF-8 with BOM, CRLF) is modelled on XGallery's `xgallery.iss`. First page
+  "Installation type": full for me (default) / full for all users (restarts itself elevated via `ShellExecuteW`
+  "runas" with `/ALLUSERS /LANG=`) / portable (`/PORTABLE` on the command line). Portable = `Uninstallable=not IsPortable`,
+  no shortcuts, folder `{userdocs}\WinTimer Portable` suggested; otherwise the same program (settings are in the
+  registry either way). Uninstall deletes `HKCU\Software\Nova30\WinTimer` (and `Nova30` if empty) without asking.
+  It packs `build\dist` (see BUILD.md) and the `licenses` folder.
+- `licenses/INSTALLER-LICENSE{,.uk,.fr}.txt` — the installer's license page per language (UTF-8 with BOM, CRLF);
+  the MIT text stays English. Change all three together.
+- `licenses/THIRD-PARTY-NOTICES.txt` is generated — never edit by hand:
+  `python tools/gen_third_party_notices.py [--qt C:\Qt\<ver>] [--dist <folder>]` (reads Qt's SBOM, downloads SPDX
+  texts to `%TEMP%`). Rerun when Qt, MinGW or the deployed files change; it warns about uncovered files in the dist
+  folder — then extend its `WANTED` list / `COVERED` pattern. Same Qt 6.8.1 file set as XGallery minus Sql,
+  Concurrent and sqldrivers (no SQLite, no xxHash).
+- Qt's own translations: `windeployqt` deploys `translations/qt_<lang>.qm` (not `qtbase_*`); `I18n::apply` loads
+  `qt_<lang>` from `<exe dir>/translations`, then from Qt's folder.
 
 ## Translations
 
