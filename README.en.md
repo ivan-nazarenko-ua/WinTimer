@@ -4,6 +4,10 @@
 
 A small Qt 6 program for Windows that shuts the computer down at a given time or after a given period.
 
+## Getting started
+
+The program is not digitally signed and is built with MinGW, so on Windows it may trigger a false positive in Windows Defender (Microsoft Defender) or SmartScreen. This does not mean that it contains a virus: the source code is open, and you can build the program yourself.
+
 ## How to use
 
 The program has two tabs with timer modes and a language tab:

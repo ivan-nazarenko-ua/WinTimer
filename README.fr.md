@@ -4,6 +4,10 @@
 
 Un petit programme Qt 6 pour Windows qui éteint l'ordinateur à une heure donnée ou après un délai donné.
 
+## Lancement
+
+Le programme n'est pas signé numériquement et il est compilé avec MinGW ; sous Windows, il peut donc déclencher une fausse alerte de Windows Defender (Microsoft Defender) ou de SmartScreen. Cela ne signifie pas qu'il contient un virus : son code source est ouvert et vous pouvez le compiler vous-même.
+
 ## Utilisation
 
 Le programme comporte deux onglets de modes du minuteur et un onglet de choix de la langue :
